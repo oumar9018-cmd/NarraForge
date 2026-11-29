@@ -1,0 +1,214 @@
+name: "NARRAFORGE Cinematic Showcase"
+width: 1280
+height: 720
+fps: 24
+duration: 4.0
+background_color: "#070B16"
+seed: 2026
+
+camera:
+  x:
+    - {t: 0.0, v: -35.0, easing: ease_in_out}
+    - {t: 4.0, v: 45.0, easing: ease_in_out}
+  y:
+    - {t: 0.0, v: 8.0, easing: sine_in_out}
+    - {t: 2.0, v: -6.0, easing: sine_in_out}
+    - {t: 4.0, v: 4.0, easing: sine_in_out}
+  zoom:
+    - {t: 0.0, v: 1.0, easing: ease_in_out}
+    - {t: 4.0, v: 1.07, easing: ease_in_out}
+  eye_3d: [0.0, 0.7, 5.6]
+  target_3d: [0.0, 0.0, 0.0]
+  fov_deg: 44.0
+  shake_amplitude: 2.2
+  shake_frequency: 1.4
+  shake_seed: 19
+
+lights:
+  - name: key_sun
+    kind: directional
+    position:
+      - [{t: 0.0, v: -4.0, easing: linear}, {t: 4.0, v: 6.0, easing: linear}]
+      - 6.0
+      - 6.0
+    color: "#FFF2DC"
+    intensity: 1.15
+  - name: rim_cyan
+    kind: directional
+    position: [-8.0, 3.0, -5.0]
+    color: "#38BDF8"
+    intensity: 0.70
+  - name: warm_horizon
+    kind: radial_glow
+    position: [0.50, 0.50, 0.0]
+    color: "#F59E0B"
+    intensity: 0.24
+    radius: 440.0
+
+characters:
+  narrator:
+    name: "Aria (Host)"
+    skin_color: "#E8B896"
+    hair_color: "#1B2234"
+    outfit_primary: "#1D4ED8"
+    outfit_secondary: "#0F172A"
+    accent_color: "#F59E0B"
+    head_radius: 34.0
+    torso_length: 84.0
+    style: "stylized"
+    dialogue_text: "Welcome to Narraforge, an open source animation engine built for pure creative freedom."
+    dialogue_start: 0.15
+    dialogue_duration: 3.6
+
+layers:
+  - id: sky_gradient
+    kind: background
+    z_index: 0
+    params:
+      top_color: "#060A17"
+      bottom_color: "#182848"
+
+  - id: distant_mountains
+    kind: parallax
+    z_index: 5
+    parallax: 0.28
+    params:
+      color: "#0F1B33"
+      base_y: 0.68
+      amplitude: 80.0
+      frequency: 0.0045
+      phase: 1.1
+
+  - id: mid_hills
+    kind: parallax
+    z_index: 8
+    parallax: 0.58
+    params:
+      color: "#162642"
+      base_y: 0.77
+      amplitude: 52.0
+      frequency: 0.0072
+      phase: 2.8
+
+  - id: ambient_particles
+    kind: particles
+    z_index: 12
+    parallax: 0.45
+    params:
+      count: 42
+      vx: 16.0
+      vy: -20.0
+      color: "#FDE68A"
+      min_radius: 1.4
+      max_radius: 3.6
+      seed: 901
+
+  - id: monolith_3d
+    kind: mesh3d
+    z_index: 15
+    params:
+      primitive: monolith
+      scale: 0.96
+      color: "#38BDF8"
+      pos_x: 0.02
+      pos_y:
+        - {t: 0.0, v: -0.34, easing: sine_in_out}
+        - {t: 2.0, v: -0.14, easing: sine_in_out}
+        - {t: 4.0, v: -0.34, easing: sine_in_out}
+      pos_z: 0.0
+      rot_x: 0.22
+      rot_y:
+        - {t: 0.0, v: 0.35, easing: linear}
+        - {t: 4.0, v: 3.49, easing: linear}
+      rot_z: 0.06
+
+  - id: narrator_rig
+    kind: character
+    z_index: 20
+    parallax: 0.92
+    params:
+      character_id: narrator
+      x: 0.22
+      y: 0.67
+      scale: 1.18
+      expression: "happy"
+      body_lean:
+        - {t: 0.0, v: -0.04, easing: sine_in_out}
+        - {t: 2.0, v: 0.06, easing: sine_in_out}
+        - {t: 4.0, v: -0.02, easing: sine_in_out}
+      head_tilt:
+        - {t: 0.0, v: -0.05, easing: sine_in_out}
+        - {t: 2.0, v: 0.07, easing: sine_in_out}
+        - {t: 4.0, v: 0.0, easing: sine_in_out}
+      right_hand_x:
+        - {t: 0.0, v: 46.0, easing: ease_in_out}
+        - {t: 1.5, v: 78.0, easing: ease_in_out}
+        - {t: 3.0, v: 64.0, easing: ease_in_out}
+        - {t: 4.0, v: 52.0, easing: ease_in_out}
+      right_hand_y:
+        - {t: 0.0, v: -20.0, easing: ease_in_out}
+        - {t: 1.5, v: -78.0, easing: ease_in_out}
+        - {t: 3.0, v: -56.0, easing: ease_in_out}
+        - {t: 4.0, v: -30.0, easing: ease_in_out}
+      walk_phase:
+        - {t: 0.0, v: 0.0, easing: linear}
+        - {t: 4.0, v: 1.4, easing: linear}
+
+  - id: analytics_panel
+    kind: chart
+    z_index: 22
+    parallax: 0.0
+    params:
+      x: 0.79
+      y: 0.56
+      width: 340
+      height: 190
+      title: "CPU RENDER EFFICIENCY"
+      values: [24, 42, 61, 79, 98]
+      accent_color: "#38BDF8"
+      panel_color: "#0B1324"
+      progress:
+        - {t: 0.0, v: 0.05, easing: ease_out}
+        - {t: 2.2, v: 1.0, easing: ease_out}
+
+  - id: headline
+    kind: text
+    z_index: 30
+    parallax: 0.0
+    opacity:
+      - {t: 0.0, v: 0.0, easing: ease_out}
+      - {t: 0.8, v: 1.0, easing: ease_out}
+    params:
+      text: "NARRAFORGE"
+      x: 0.50
+      y: 0.12
+      font_size: 48
+      color: "#F8FAFC"
+      bold: true
+
+  - id: subtitle
+    kind: text
+    z_index: 31
+    parallax: 0.0
+    opacity:
+      - {t: 0.3, v: 0.0, easing: ease_out}
+      - {t: 1.2, v: 0.92, easing: ease_out}
+    params:
+      text: "OPEN-SOURCE 2D / 2.5D / 3D ANIMATION ENGINE"
+      x: 0.50
+      y: 0.20
+      font_size: 18
+      color: "#93C5FD"
+      bold: false
+
+post_effects:
+  - kind: vignette
+    strength: 0.42
+  - kind: film_grain
+    strength: 0.018
+  - kind: fade
+    amount:
+      - {t: 0.0, v: 0.65, easing: ease_out}
+      - {t: 0.5, v: 0.0, easing: ease_out}
+      - {t: 3.5, v: 0.0, easing: ease_in}
+      - {t: 4.0, v: 0.45, easing: ease_in}

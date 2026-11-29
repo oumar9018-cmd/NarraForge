@@ -1,0 +1,102 @@
+name: "Zero-Python 3-Beat Declarative Story"
+width: 1280
+height: 720
+fps: 24
+seed: 2026
+
+timeline:
+  - id: beat_1_hook
+    duration: 3.0
+    caption: "Beat 1: Author multi-scene videos in pure YAML — zero Python required."
+    transition: {kind: "whip_pan_left", duration: 0.45}
+    layers:
+      - id: bg1
+        kind: background
+        params: {top_color: "#090E1A", bottom_color: "#1B2E4B"}
+      - id: particles1
+        kind: particles
+        params: {count: 35, color: "#FDE68A", vx: 12, vy: -18}
+      - id: counter1
+        kind: counter
+        params:
+          x: 0.5
+          y: 0.44
+          font_size: 82
+          color: "#38BDF8"
+          prefix: "$"
+          suffix: "B"
+          decimals: 1
+          value: [{t: 0.0, v: 0.0, easing: ease_out}, {t: 2.2, v: 80.0, easing: ease_out}]
+      - id: sub1
+        kind: text
+        params:
+          text: "DECLARATIVE TIMELINE SEQUENCER"
+          x: 0.5
+          y: 0.62
+          font_size: 24
+          color: "#E2E8F0"
+
+  - id: beat_2_dialogue
+    duration: 3.0
+    caption: "Beat 2: Elastic speech bubbles, rigged characters, and whip-pan cuts."
+    transition: {kind: "crossfade", duration: 0.45}
+    layers:
+      - id: bg2
+        kind: background
+        params: {top_color: "#F4EFE2", bottom_color: "#E6DEC8"}
+      - id: bub1
+        kind: speech_bubble
+        params:
+          x: 0.5
+          y: 0.36
+          width: 480
+          height: 100
+          text: "ZERO PYTHON NEEDED!"
+          fill: "#D8F3DC"
+          color: "#14532D"
+          scale: [{t: 0.1, v: 0.1, easing: elastic_out}, {t: 0.9, v: 1.0}]
+      - id: chart2
+        kind: chart
+        params:
+          x: 0.5
+          y: 0.68
+          width: 420
+          height: 165
+          title: "CREATOR WORKFLOW SPEED"
+          values: [20, 45, 72, 96]
+          accent_color: "#1E7F4F"
+          panel_color: "#14161B"
+          progress: [{t: 0.2, v: 0.05, easing: ease_out}, {t: 2.0, v: 1.0}]
+
+  - id: beat_3_3d_finale
+    duration: 3.0
+    caption: "Beat 3: Mix 2D, 2.5D, 3D meshes, PNG cutouts, and multi-track audio."
+    camera:
+      eye_3d: [0.0, 0.8, 5.2]
+      target_3d: [0.0, 0.0, 0.0]
+    lights:
+      - name: key
+        kind: directional
+        position: [3.0, 4.0, 4.0]
+        color: "#FFF4E0"
+        intensity: 1.2
+    layers:
+      - id: bg3
+        kind: background
+        params: {top_color: "#0A0F1E", bottom_color: "#1E1B4B"}
+      - id: sphere3d
+        kind: mesh3d
+        params:
+          primitive: sphere
+          scale: 1.35
+          color: "#A855F7"
+          rot_x: 0.3
+          rot_y: [{t: 0.0, v: 0.0, easing: linear}, {t: 3.0, v: 3.14, easing: linear}]
+      - id: title3
+        kind: text
+        params:
+          text: "NARRAFORGE v0.2.0"
+          x: 0.5
+          y: 0.16
+          font_size: 46
+          color: "#F8FAFC"
