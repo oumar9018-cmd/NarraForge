@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "narraforge"
+version = "1.0.0rc1"
+description = "Open-Source Cross-Platform 2D/2.5D/3D Animation & Cinematic Production Engine"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "NARRAFORGE Contributors"}
+]
+keywords = ["animation", "rendering", "video-production", "graphics-engine", "cli", "open-source"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: C++",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = [
+  "numpy>=1.26",
+  "Pillow>=10.0",
+  "pycairo>=1.24",
+  "opencv-python-headless>=4.8",
+  "PyYAML>=6.0",
+  "click>=8.1",
+  "rich>=13.0",
+]
+
+[project.scripts]
+narraforge = "narraforge.cli:main"
+nf = "narraforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["narraforge*"]
+
+[tool.setuptools.package-data]
+narraforge = ["native/*.cpp"]
