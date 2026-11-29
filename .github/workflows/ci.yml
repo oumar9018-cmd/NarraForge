@@ -1,0 +1,43 @@
+name: NARRAFORGE CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.11"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install system dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libcairo2-dev pkg-config ffmpeg g++
+
+      - name: Install system dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: brew install cairo pkg-config ffmpeg
+
+      - name: Install NARRAFORGE
+        run: pip install -e .
+
+      - name: Build optional C++17 native kernel
+        run: narraforge build-native
+
+      - name: Run unit, integration, and visual regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run CPU-only benchmark smoke check
+        run: python benchmarks/run_benchmarks.py
